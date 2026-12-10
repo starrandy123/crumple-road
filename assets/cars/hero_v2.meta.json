@@ -1,0 +1,752 @@
+{
+ "source": "Generic Sedan Car, MMC Works, CC BY 4.0",
+ "frame": "glTF y-up; forward +Z, left +X; origin at axle height (hubs y = 0, ground y = -radius)",
+ "hubs": {
+  "RL": [
+   0.817,
+   0,
+   -1.3405
+  ],
+  "RR": [
+   -0.814,
+   0,
+   -1.3405
+  ],
+  "FL": [
+   0.817,
+   0,
+   1.575
+  ],
+  "FR": [
+   -0.814,
+   0,
+   1.575
+  ]
+ },
+ "radius": 0.3436,
+ "tyreWidth": 0.2575,
+ "wheelbase": 2.9156,
+ "track": 1.6311,
+ "length": 4.9769,
+ "width": 2.1056,
+ "height": 1.3228,
+ "groundToRoof": 1.4989,
+ "pivots": {
+  "tire_RL": [
+   0,
+   0,
+   0
+  ],
+  "tire_FL": [
+   0,
+   0,
+   0
+  ],
+  "caliper_RL": [
+   0,
+   0,
+   0
+  ],
+  "caliper_FL": [
+   0,
+   0,
+   0
+  ],
+  "tire_RR": [
+   0,
+   0,
+   0
+  ],
+  "tire_FR": [
+   0,
+   0,
+   0
+  ],
+  "caliper_RR": [
+   0,
+   0,
+   0
+  ],
+  "caliper_FR": [
+   0,
+   0,
+   0
+  ],
+  "bumper_F": [
+   0,
+   0.0846,
+   1.8765
+  ],
+  "bumper_R": [
+   0,
+   0.1857,
+   -1.646
+  ],
+  "body": [
+   0,
+   0,
+   0
+  ],
+  "door_FL": [
+   0.9363,
+   0.4959,
+   1.2085
+  ],
+  "door_FR": [
+   -0.9365,
+   0.4961,
+   1.2085
+  ],
+  "glass_FL": [
+   0.7277,
+   0.8456,
+   0.3237
+  ],
+  "glass_FR": [
+   -0.7279,
+   0.8456,
+   0.3237
+  ],
+  "door_RL": [
+   0.9405,
+   0.4985,
+   -0.0785
+  ],
+  "door_RR": [
+   -0.9406,
+   0.4985,
+   -0.0785
+  ],
+  "glass_RL": [
+   0.7255,
+   0.8743,
+   -0.7571
+  ],
+  "glass_RR": [
+   -0.7257,
+   0.8743,
+   -0.7571
+  ],
+  "glass_rear": [
+   -0.0001,
+   0.9011,
+   -1.5164
+  ],
+  "light_FL": [
+   0.6877,
+   0.3402,
+   2.1677
+  ],
+  "light_FR": [
+   -0.6879,
+   0.3402,
+   2.1677
+  ],
+  "hood": [
+   0,
+   0.6563,
+   1.1449
+  ],
+  "mirror_L": [
+   0.7333,
+   0.6527,
+   0.869
+  ],
+  "mirror_R": [
+   -0.7335,
+   0.6527,
+   0.869
+  ],
+  "light_RL": [
+   0.5874,
+   0.5569,
+   -2.2472
+  ],
+  "light_RR": [
+   -0.5876,
+   0.5569,
+   -2.2472
+  ],
+  "trunk": [
+   0,
+   0.7371,
+   -1.775
+  ],
+  "glass_front": [
+   -0.0001,
+   0.8626,
+   0.8579
+  ]
+ },
+ "trianglesByPart": {
+  "tire_RL": 1815,
+  "tire_FL": 1816,
+  "caliper_RL": 174,
+  "caliper_FL": 174,
+  "tire_RR": 1815,
+  "tire_FR": 1815,
+  "caliper_RR": 174,
+  "caliper_FR": 174,
+  "bumper_F": 3901,
+  "bumper_R": 4598,
+  "body": 21322,
+  "door_FL": 2411,
+  "door_FR": 2412,
+  "glass_FL": 48,
+  "glass_FR": 48,
+  "door_RL": 1954,
+  "door_RR": 1965,
+  "glass_RL": 66,
+  "glass_RR": 66,
+  "glass_rear": 288,
+  "light_FL": 2214,
+  "light_FR": 2214,
+  "hood": 2272,
+  "mirror_L": 591,
+  "mirror_R": 592,
+  "light_RL": 1979,
+  "light_RR": 1979,
+  "trunk": 2732,
+  "glass_front": 280
+ },
+ "triangles": 61889,
+ "dropped": [
+  "Windshield Wiper - Left - Arm 1",
+  "Windshield Wiper - Left - Arm 1.001",
+  "Windshield Wiper - Left - Arm 2",
+  "Windshield Wiper - Left - Arm 2.001",
+  "Windshield Wiper - Left - Arm 3",
+  "Windshield Wiper - Left - Arm 3.001",
+  "Windshield Wiper - Left - Main Axle",
+  "Windshield Wiper - Left - Main Axle.001",
+  "Windshield Wiper - Left - Pegs 1",
+  "Windshield Wiper - Left - Pegs 2",
+  "Windshield Wiper - Left - Rubber",
+  "Windshield Wiper - Left - Wiper",
+  "Windshield Wiper - Left - Wiper.001",
+  "brake-caliper-front-l",
+  "brake-caliper-front-r",
+  "brake-disc-front-l",
+  "brake-disc-front-r",
+  "generic-tire-low",
+  "generic-tire-low.001",
+  "generic-wheel",
+  "generic-wheel.001",
+  "shock-absorber",
+  "shock-absorber.001",
+  "shock-absorber.002",
+  "shock-absorber.003",
+  "spring",
+  "spring.001",
+  "spring.002",
+  "spring.003"
+ ],
+ "textures": [
+  {
+   "image": 0,
+   "source": "image/png",
+   "usedBy": [
+    "suspension-pipe-brakes:base"
+   ],
+   "parts": [
+    "brake-caliper-front-l_0",
+    "brake-caliper-front-r_1",
+    "brake-caliper-rear-l_2",
+    "brake-caliper-rear-r_3",
+    "brake-disc-front-l_4",
+    "brake-disc-front-r_5",
+    "brake-disc-rear-l_6",
+    "brake-disc-rear-r_7",
+    "escape-pipes_31",
+    "suspension-front_79",
+    "suspension-rear_80"
+   ],
+   "result": {
+    "kept": "brake_base",
+    "w": 512,
+    "h": 512,
+    "bytes": 10166,
+    "gpuMB": 1.33
+   }
+  },
+  {
+   "image": 1,
+   "source": "image/png",
+   "usedBy": [
+    "suspension-pipe-brakes:metalRough"
+   ],
+   "parts": [
+    "brake-caliper-front-l_0",
+    "brake-caliper-front-r_1",
+    "brake-caliper-rear-l_2",
+    "brake-caliper-rear-r_3",
+    "brake-disc-front-l_4",
+    "brake-disc-front-r_5",
+    "brake-disc-rear-l_6",
+    "brake-disc-rear-r_7",
+    "escape-pipes_31",
+    "suspension-front_79",
+    "suspension-rear_80"
+   ],
+   "result": {
+    "dropped": "brake atlas: roughness from a factor"
+   }
+  },
+  {
+   "image": 2,
+   "source": "image/png",
+   "usedBy": [
+    "suspension-pipe-brakes:normal"
+   ],
+   "parts": [
+    "brake-caliper-front-l_0",
+    "brake-caliper-front-r_1",
+    "brake-caliper-rear-l_2",
+    "brake-caliper-rear-r_3",
+    "brake-disc-front-l_4",
+    "brake-disc-front-r_5",
+    "brake-disc-rear-l_6",
+    "brake-disc-rear-r_7",
+    "escape-pipes_31",
+    "suspension-front_79",
+    "suspension-rear_80"
+   ],
+   "result": {
+    "dropped": "brake atlas: normal not needed at 512"
+   }
+  },
+  {
+   "image": 3,
+   "source": "image/png",
+   "usedBy": [
+    "Car_Paint_-_All_Colors:base"
+   ],
+   "parts": [
+    "bumper-front_8",
+    "bumper-rear_10",
+    "door-front-l_16",
+    "door-front-r_17",
+    "door-rear-l_22",
+    "door-rear-r_23",
+    "fender-front-l_32",
+    "fender-front-r_33",
+    "hood_60",
+    "sedan-unibody_65",
+    "side-mirror-l_70",
+    "side-mirror-r_71"
+   ],
+   "result": {
+    "dropped": "paint: a flat colour (#F4F5F2)"
+   }
+  },
+  {
+   "image": 4,
+   "source": "image/png",
+   "usedBy": [
+    "Car_Paint_-_All_Colors:metalRough"
+   ],
+   "parts": [
+    "bumper-front_8",
+    "bumper-rear_10",
+    "door-front-l_16",
+    "door-front-r_17",
+    "door-rear-l_22",
+    "door-rear-r_23",
+    "fender-front-l_32",
+    "fender-front-r_33",
+    "hood_60",
+    "sedan-unibody_65",
+    "side-mirror-l_70",
+    "side-mirror-r_71"
+   ],
+   "result": {
+    "dropped": "paint: a flat colour"
+   }
+  },
+  {
+   "image": 5,
+   "source": "image/png",
+   "usedBy": [
+    "Car_Paint_-_All_Colors:normal"
+   ],
+   "parts": [
+    "bumper-front_8",
+    "bumper-rear_10",
+    "door-front-l_16",
+    "door-front-r_17",
+    "door-rear-l_22",
+    "door-rear-r_23",
+    "fender-front-l_32",
+    "fender-front-r_33",
+    "hood_60",
+    "sedan-unibody_65",
+    "side-mirror-l_70",
+    "side-mirror-r_71"
+   ],
+   "result": {
+    "dropped": "paint: a flat colour"
+   }
+  },
+  {
+   "image": 6,
+   "source": "image/png",
+   "usedBy": [
+    "interior:base"
+   ],
+   "parts": [
+    "center-console_11",
+    "column-wheel_12",
+    "dashboard_13",
+    "door-front-interior-panel-l_14",
+    "door-front-interior-panel-r_15",
+    "door-rear-interior-panel-l_20",
+    "door-rear-interior-panel-r_21",
+    "front-seat_38",
+    "front-seat-backrest_39",
+    "front-seat-backrest--passenger_40",
+    "front-seat-passenger_41",
+    "rear-seat_62"
+   ],
+   "result": {
+    "kept": "interior_base",
+    "w": 512,
+    "h": 512,
+    "bytes": 5604,
+    "gpuMB": 1.33
+   }
+  },
+  {
+   "image": 7,
+   "source": "image/png",
+   "usedBy": [
+    "interior:metalRough"
+   ],
+   "parts": [
+    "center-console_11",
+    "column-wheel_12",
+    "dashboard_13",
+    "door-front-interior-panel-l_14",
+    "door-front-interior-panel-r_15",
+    "door-rear-interior-panel-l_20",
+    "door-rear-interior-panel-r_21",
+    "front-seat_38",
+    "front-seat-backrest_39",
+    "front-seat-backrest--passenger_40",
+    "front-seat-passenger_41",
+    "rear-seat_62"
+   ],
+   "result": {
+    "dropped": "interior: roughness from a factor"
+   }
+  },
+  {
+   "image": 8,
+   "source": "image/png",
+   "usedBy": [
+    "interior:normal"
+   ],
+   "parts": [
+    "center-console_11",
+    "column-wheel_12",
+    "dashboard_13",
+    "door-front-interior-panel-l_14",
+    "door-front-interior-panel-r_15",
+    "door-rear-interior-panel-l_20",
+    "door-rear-interior-panel-r_21",
+    "front-seat_38",
+    "front-seat-backrest_39",
+    "front-seat-backrest--passenger_40",
+    "front-seat-passenger_41",
+    "rear-seat_62"
+   ],
+   "result": {
+    "kept": "interior_normal",
+    "w": 512,
+    "h": 512,
+    "bytes": 3598,
+    "gpuMB": 1.33
+   }
+  },
+  {
+   "image": 9,
+   "source": "image/png",
+   "usedBy": [
+    "engine:base"
+   ],
+   "parts": [
+    "engine-parts_28",
+    "engine-transmission_30",
+    "radiator_61"
+   ],
+   "result": {
+    "kept": "bay_base",
+    "w": 256,
+    "h": 256,
+    "bytes": 17438,
+    "gpuMB": 0.33
+   }
+  },
+  {
+   "image": 10,
+   "source": "image/png",
+   "usedBy": [
+    "engine:metalRough"
+   ],
+   "parts": [
+    "engine-parts_28",
+    "engine-transmission_30",
+    "radiator_61"
+   ],
+   "result": {
+    "dropped": "engine: factor"
+   }
+  },
+  {
+   "image": 11,
+   "source": "image/png",
+   "usedBy": [
+    "engine:normal"
+   ],
+   "parts": [
+    "engine-parts_28",
+    "engine-transmission_30",
+    "radiator_61"
+   ],
+   "result": {
+    "dropped": "engine: normal not seen"
+   }
+  },
+  {
+   "image": 12,
+   "source": "image/png",
+   "usedBy": [
+    "car-bottom:base"
+   ],
+   "parts": [
+    "engine-protector_29",
+    "frame-middle_35",
+    "frame-rear_36"
+   ],
+   "result": {
+    "dropped": "underbody: one colour"
+   }
+  },
+  {
+   "image": 13,
+   "source": "image/png",
+   "usedBy": [
+    "car-bottom:metalRough"
+   ],
+   "parts": [
+    "engine-protector_29",
+    "frame-middle_35",
+    "frame-rear_36"
+   ],
+   "result": {
+    "dropped": "underbody: one colour"
+   }
+  },
+  {
+   "image": 14,
+   "source": "image/png",
+   "usedBy": [
+    "car-bottom:normal"
+   ],
+   "parts": [
+    "engine-protector_29",
+    "frame-middle_35",
+    "frame-rear_36"
+   ],
+   "result": {
+    "dropped": "underbody: one colour"
+   }
+  },
+  {
+   "image": 15,
+   "source": "image/jpeg",
+   "usedBy": [
+    "Metal_-_Chrome_-_Rough:base",
+    "MetalStainlessSteelBrushedElongated005_2K.001:base",
+    "MetalStainlessSteelBrushedElongated005_2K:base"
+   ],
+   "parts": [
+    "front-grill_37",
+    "headlights-frame-l_52",
+    "headlights-frame-r_53",
+    "shock-absorber_66",
+    "shock-absorber.001_67",
+    "shock-absorber.002_68",
+    "shock-absorber.003_69",
+    "spring_74",
+    "spring.001_75",
+    "spring.002_76",
+    "spring.003_77",
+    "generic-wheel_122"
+   ],
+   "result": {
+    "dropped": "chrome: a flat grey, a factor"
+   }
+  },
+  {
+   "image": 16,
+   "source": "image/png",
+   "usedBy": [
+    "honeycomb-grill-pattern:base"
+   ],
+   "parts": [
+    "honeycomb-grill-pattern_58"
+   ],
+   "result": {
+    "kept": "honeycomb_base",
+    "w": 1024,
+    "h": 256,
+    "bytes": 133404,
+    "gpuMB": 1.33
+   }
+  },
+  {
+   "image": 17,
+   "source": "image/png",
+   "usedBy": [
+    "honeycomb-grill-pattern-small:base"
+   ],
+   "parts": [
+    "honeycomb-grill-pattern-small_59"
+   ],
+   "result": {
+    "kept": "honeycomb_small_base",
+    "w": 512,
+    "h": 64,
+    "bytes": 21486,
+    "gpuMB": 0.17
+   }
+  },
+  {
+   "image": 18,
+   "source": "image/png",
+   "usedBy": [
+    "MetalStainlessSteelBrushedElongated005_2K.001:metalRough"
+   ],
+   "parts": [
+    "shock-absorber_66",
+    "shock-absorber.001_67",
+    "shock-absorber.002_68",
+    "shock-absorber.003_69"
+   ],
+   "result": {
+    "dropped": "rim: the other rim map (20) is kept"
+   }
+  },
+  {
+   "image": 19,
+   "source": "image/png",
+   "usedBy": [
+    "MetalStainlessSteelBrushedElongated005_2K.001:normal",
+    "MetalStainlessSteelBrushedElongated005_2K:normal"
+   ],
+   "parts": [
+    "shock-absorber_66",
+    "shock-absorber.001_67",
+    "shock-absorber.002_68",
+    "shock-absorber.003_69",
+    "spring_74",
+    "spring.001_75",
+    "spring.002_76",
+    "spring.003_77",
+    "generic-wheel_122",
+    "generic-wheel.001_126",
+    "generic-wheel.002_130",
+    "generic-wheel.003_134"
+   ],
+   "result": {
+    "kept": "chrome_normal",
+    "w": 256,
+    "h": 256,
+    "bytes": 196,
+    "gpuMB": 0.33
+   }
+  },
+  {
+   "image": 20,
+   "source": "image/png",
+   "usedBy": [
+    "MetalStainlessSteelBrushedElongated005_2K:metalRough"
+   ],
+   "parts": [
+    "spring_74",
+    "spring.001_75",
+    "spring.002_76",
+    "spring.003_77",
+    "generic-wheel_122",
+    "generic-wheel.001_126",
+    "generic-wheel.002_130",
+    "generic-wheel.003_134"
+   ],
+   "result": {
+    "kept": "chrome_mr",
+    "w": 256,
+    "h": 256,
+    "bytes": 342,
+    "gpuMB": 0.33
+   }
+  },
+  {
+   "image": 21,
+   "source": "image/png",
+   "usedBy": [
+    "tire-low:base"
+   ],
+   "parts": [
+    "generic-tire-low_121",
+    "generic-tire-low.001_125",
+    "generic-tire-low.002_129",
+    "generic-tire-low.003_133"
+   ],
+   "result": {
+    "kept": "tire_base",
+    "w": 1024,
+    "h": 1024,
+    "bytes": 18400,
+    "gpuMB": 5.33
+   }
+  },
+  {
+   "image": 22,
+   "source": "image/png",
+   "usedBy": [
+    "tire-low:metalRough"
+   ],
+   "parts": [
+    "generic-tire-low_121",
+    "generic-tire-low.001_125",
+    "generic-tire-low.002_129",
+    "generic-tire-low.003_133"
+   ],
+   "result": {
+    "dropped": "tyre: roughness from a factor"
+   }
+  },
+  {
+   "image": 23,
+   "source": "image/png",
+   "usedBy": [
+    "tire-low:normal"
+   ],
+   "parts": [
+    "generic-tire-low_121",
+    "generic-tire-low.001_125",
+    "generic-tire-low.002_129",
+    "generic-tire-low.003_133"
+   ],
+   "result": {
+    "kept": "tire_normal",
+    "w": 512,
+    "h": 512,
+    "bytes": 29882,
+    "gpuMB": 1.33
+   }
+  }
+ ],
+ "textureGpuMB": 13.14,
+ "tyrePaintedOutPx": 760428
+}

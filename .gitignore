@@ -1,0 +1,4 @@
+node_modules
+dist
+proof
+.DS_Store

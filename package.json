@@ -1,0 +1,16 @@
+{
+  "name": "crumple-road",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview", "smoke": "node tests/smoke.mjs" },
+  "dependencies": {
+    "fastnoise-lite": "1.1.1",
+    "jolt-physics": "1.1.2",
+    "postprocessing": "6.39.6",
+    "three": "0.187.0",
+    "three.quarks": "0.18.0",
+    "zzfx": "1.4.0"
+  },
+  "devDependencies": { "playwright": "1.65.2", "vite": "8.4.2" }
+}

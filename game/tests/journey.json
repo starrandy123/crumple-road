@@ -1,0 +1,526 @@
+{
+ "name": "ep_crash",
+ "root": "../../dist",
+ "entry": "index.html",
+ "ready": {
+  "read": "!!window.__CRUMPLE"
+ },
+ "settleMs": 1500,
+ "stateRead": "[__CRUMPLE.game.mode,__CRUMPLE.game.dollars,__CRUMPLE.game.crashes,__CRUMPLE.game.replays]",
+ "screens": {
+  "ready": {
+   "selector": "#attract",
+   "text": "TAP TO START"
+  },
+  "totaled": {
+   "selector": "#t-tap",
+   "text": "TAP FOR A FRESH CAR"
+  },
+  "replay": {
+   "read": "__CRUMPLE.game.mode === 'replay' || (__CRUMPLE.game.mode === 'play' && getComputedStyle(document.getElementById('padGas')).visibility === 'hidden')"
+  },
+  "playing": {
+   "read": "__CRUMPLE.game.mode === 'play'"
+  },
+  "hit": {
+   "read": "__CRUMPLE.game.mode === 'replay' || __CRUMPLE.game.mode === 'totaled' || (__CRUMPLE.game.mode === 'play' && getComputedStyle(document.getElementById('padGas')).visibility === 'hidden')"
+  },
+  "righted": {
+   "read": "__CRUMPLE.game.mode === 'play' && __GAME.drive.events.slice(-1).some(e => e.type === 'recovered')"
+  }
+ },
+ "start": [
+  {
+   "until": "ready",
+   "timeoutS": 60
+  },
+  {
+   "wait": 800
+  },
+  {
+   "tapAt": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "until": "playing",
+   "timeoutS": 8
+  }
+ ],
+ "ends": [
+  {
+   "name": "totaled",
+   "screen": "totaled",
+   "reach": [
+    {
+     "tap": "#t-tap",
+     "optional": true
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "repeat": {
+      "n": 12,
+      "stopWhen": "__CRUMPLE.game.mode === 'totaled'",
+      "steps": [
+       {
+        "untilRead": "__CRUMPLE.game.mode !== 'attract' && __CRUMPLE.game.mode !== 'loading'",
+        "timeoutS": 20
+       },
+       {
+        "steer": {
+         "pose": "({x:__GAME.hero.handle.pose().p[0],z:__GAME.hero.handle.pose().p[2],yaw:Math.atan2(-2*(__GAME.hero.handle.pose().q[0]*__GAME.hero.handle.pose().q[2]+__GAME.hero.handle.pose().q[3]*__GAME.hero.handle.pose().q[1]),-(1-2*(__GAME.hero.handle.pose().q[0]*__GAME.hero.handle.pose().q[0]+__GAME.hero.handle.pose().q[1]*__GAME.hero.handle.pose().q[1]))),v:__GAME.drive.forwardSpeedKmh()/3.6})",
+         "path": [
+          [
+           -1.8,
+           -200
+          ],
+          [
+           -1.8,
+           -3000
+          ]
+         ],
+         "gas": "#padGas",
+         "left": "#padL",
+         "right": "#padR",
+         "brake": "#padBrake",
+         "until": "hit",
+         "timeoutS": 20,
+         "cruise": 60
+        }
+       },
+       {
+        "untilRead": "__CRUMPLE.game.mode !== 'replay'",
+        "timeoutS": 20
+       }
+      ]
+     }
+    }
+   ],
+   "again": {
+    "playing": "playing",
+    "steps": [
+     {
+      "wait": 800
+     },
+     {
+      "tapAt": [
+       0.5,
+       0.3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "replay-skipped",
+   "screen": "replay",
+   "reach": [
+    {
+     "repeat": {
+      "n": 15,
+      "stopWhenScreen": "replay",
+      "steps": [
+       {
+        "tap": "#t-tap",
+        "optional": true
+       },
+       {
+        "wait": 1200
+       },
+       {
+        "untilRead": "__CRUMPLE.game.mode !== 'attract' && __CRUMPLE.game.mode !== 'loading'",
+        "timeoutS": 20
+       },
+       {
+        "steer": {
+         "pose": "({x:__GAME.hero.handle.pose().p[0],z:__GAME.hero.handle.pose().p[2],yaw:Math.atan2(-2*(__GAME.hero.handle.pose().q[0]*__GAME.hero.handle.pose().q[2]+__GAME.hero.handle.pose().q[3]*__GAME.hero.handle.pose().q[1]),-(1-2*(__GAME.hero.handle.pose().q[0]*__GAME.hero.handle.pose().q[0]+__GAME.hero.handle.pose().q[1]*__GAME.hero.handle.pose().q[1]))),v:__GAME.drive.forwardSpeedKmh()/3.6})",
+         "path": [
+          [
+           -1.8,
+           -200
+          ],
+          [
+           -1.8,
+           -3000
+          ]
+         ],
+         "gas": "#padGas",
+         "left": "#padL",
+         "right": "#padR",
+         "brake": "#padBrake",
+         "until": "hit",
+         "timeoutS": 20,
+         "cruise": 60
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "again": {
+    "playing": "playing",
+    "steps": [
+     {
+      "wait": 800
+     },
+     {
+      "tapAt": [
+       0.5,
+       0.3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "replay-finishes",
+   "screen": "replay",
+   "reach": [
+    {
+     "repeat": {
+      "n": 15,
+      "stopWhenScreen": "replay",
+      "steps": [
+       {
+        "tap": "#t-tap",
+        "optional": true
+       },
+       {
+        "wait": 1200
+       },
+       {
+        "untilRead": "__CRUMPLE.game.mode !== 'attract' && __CRUMPLE.game.mode !== 'loading'",
+        "timeoutS": 20
+       },
+       {
+        "steer": {
+         "pose": "({x:__GAME.hero.handle.pose().p[0],z:__GAME.hero.handle.pose().p[2],yaw:Math.atan2(-2*(__GAME.hero.handle.pose().q[0]*__GAME.hero.handle.pose().q[2]+__GAME.hero.handle.pose().q[3]*__GAME.hero.handle.pose().q[1]),-(1-2*(__GAME.hero.handle.pose().q[0]*__GAME.hero.handle.pose().q[0]+__GAME.hero.handle.pose().q[1]*__GAME.hero.handle.pose().q[1]))),v:__GAME.drive.forwardSpeedKmh()/3.6})",
+         "path": [
+          [
+           -1.8,
+           -200
+          ],
+          [
+           -1.8,
+           -3000
+          ]
+         ],
+         "gas": "#padGas",
+         "left": "#padL",
+         "right": "#padR",
+         "brake": "#padBrake",
+         "until": "hit",
+         "timeoutS": 20,
+         "cruise": 60
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "again": {
+    "playing": "playing",
+    "steps": [
+     {
+      "until": "playing",
+      "timeoutS": 8
+     }
+    ]
+   }
+  },
+  {
+   "name": "keys-totaled",
+   "screen": "totaled",
+   "reach": [
+    {
+     "repeat": {
+      "n": 15,
+      "stopWhenScreen": "totaled",
+      "steps": [
+       {
+        "untilRead": "__CRUMPLE.game.mode !== 'attract' && __CRUMPLE.game.mode !== 'loading'",
+        "timeoutS": 20
+       },
+       {
+        "repeat": {
+         "n": 6,
+         "stopWhenScreen": "hit",
+         "steps": [
+          {"keysHold": {"keys": ["ArrowUp","ArrowLeft"], "ms": 450}},
+          {
+           "keyHold": {
+            "key": "ArrowUp",
+            "ms": 1500
+           }
+          },
+          {"keysHold": {"keys": ["ArrowUp","ArrowRight"], "ms": 120}}
+         ]
+        }
+       },
+       {
+        "untilRead": "__CRUMPLE.game.mode !== 'replay'",
+        "timeoutS": 20
+       }
+      ]
+     }
+    }
+   ],
+   "again": {
+    "playing": "playing",
+    "steps": [
+     {
+      "wait": 800
+     },
+     {
+      "tapAt": [
+       0.5,
+       0.3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "keys-replay-skipped",
+   "screen": "replay",
+   "reach": [
+    {
+     "repeat": {
+      "n": 10,
+      "stopWhenScreen": "replay",
+      "steps": [
+       {
+        "tap": "#t-tap",
+        "optional": true
+       },
+       {
+        "wait": 1200
+       },
+       {
+        "untilRead": "__CRUMPLE.game.mode !== 'attract' && __CRUMPLE.game.mode !== 'loading'",
+        "timeoutS": 20
+       },
+       {
+        "repeat": {
+         "n": 40,
+         "stopWhenScreen": "hit",
+         "steps": [
+          {"keysHold": {"keys": ["ArrowUp","ArrowLeft"], "ms": 450}},
+          {
+           "keyHold": {
+            "key": "ArrowUp",
+            "ms": 1500
+           }
+          },
+          {"keysHold": {"keys": ["ArrowUp","ArrowRight"], "ms": 120}}
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "again": {
+    "playing": "playing",
+    "steps": [
+     {
+      "wait": 800
+     },
+     {
+      "tapAt": [
+       0.5,
+       0.3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "keys-replay-finishes",
+   "screen": "replay",
+   "reach": [
+    {
+     "repeat": {
+      "n": 10,
+      "stopWhenScreen": "replay",
+      "steps": [
+       {
+        "tap": "#t-tap",
+        "optional": true
+       },
+       {
+        "wait": 1200
+       },
+       {
+        "untilRead": "__CRUMPLE.game.mode !== 'attract' && __CRUMPLE.game.mode !== 'loading'",
+        "timeoutS": 20
+       },
+       {
+        "repeat": {
+         "n": 40,
+         "stopWhenScreen": "hit",
+         "steps": [
+          {"keysHold": {"keys": ["ArrowUp","ArrowLeft"], "ms": 450}},
+          {
+           "keyHold": {
+            "key": "ArrowUp",
+            "ms": 1500
+           }
+          },
+          {"keysHold": {"keys": ["ArrowUp","ArrowRight"], "ms": 120}}
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "again": {
+    "playing": "playing",
+    "steps": [
+     {
+      "until": "playing",
+      "timeoutS": 8
+     }
+    ]
+   }
+  },
+  {
+   "name": "stuck-on-rail",
+   "screen": "righted",
+   "reach": [
+    {
+     "tap": "#t-tap",
+     "optional": true
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "untilRead": "__CRUMPLE.game.mode !== 'attract' && __CRUMPLE.game.mode !== 'loading'",
+     "timeoutS": 20
+    },
+    {
+     "repeat": {
+      "n": 20,
+      "stopWhen": "__GAME.drive.forwardSpeedKmh() < 20",
+      "steps": [
+       {
+        "touches": {
+         "at": [
+          "#padBrake"
+         ],
+         "ms": 250
+        }
+       }
+      ]
+     }
+    },
+    {
+     "repeat": {
+      "n": 8,
+      "stopWhen": "__GAME.drive.events.slice(-1).some(e => e.type === 'recovered')",
+      "steps": [
+       {
+        "touches": {
+         "at": [
+          "#padGas",
+          "#padR"
+         ],
+         "ms": 5000
+        }
+       }
+      ]
+     }
+    },
+    {
+     "until": "righted",
+     "timeoutS": 10
+    }
+   ],
+   "again": {
+    "playing": "playing",
+    "steps": []
+   }
+  },
+  {
+   "name": "keys-stuck-on-rail",
+   "screen": "righted",
+   "reach": [
+    {
+     "tap": "#t-tap",
+     "optional": true
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "untilRead": "__CRUMPLE.game.mode !== 'attract' && __CRUMPLE.game.mode !== 'loading'",
+     "timeoutS": 20
+    },
+    {
+     "repeat": {
+      "n": 20,
+      "stopWhen": "__GAME.drive.forwardSpeedKmh() < 20",
+      "steps": [
+       {
+        "keysHold": {
+         "keys": [
+          "ArrowDown"
+         ],
+         "ms": 250
+        }
+       }
+      ]
+     }
+    },
+    {
+     "repeat": {
+      "n": 8,
+      "stopWhen": "__GAME.drive.events.slice(-1).some(e => e.type === 'recovered')",
+      "steps": [
+       {
+        "keysHold": {
+         "keys": [
+          "ArrowUp",
+          "ArrowRight"
+         ],
+         "ms": 5000
+        }
+       }
+      ]
+     }
+    },
+    {
+     "until": "righted",
+     "timeoutS": 10
+    }
+   ],
+   "again": {
+    "playing": "playing",
+    "steps": []
+   }
+  }
+ ],
+ "again": {
+  "playing": "playing",
+  "steps": [
+   {
+    "wait": 600
+   },
+   {
+    "tapAt": [
+     0.5,
+     0.3
+    ]
+   }
+  ]
+ },
+ "buttons": {
+  "exempt": []
+ },
+ "giveState": "({mode:__CRUMPLE.game.mode,kmh:+__GAME.drive.forwardSpeedKmh().toFixed(1),health:__CRUMPLE.game.health,gas:__GAME.drive.gas,steer:__GAME.drive.steer,x:+__GAME.hero.handle.pose().p[0].toFixed(2),upY:+(1-2*(__GAME.hero.handle.pose().q[0]*__GAME.hero.handle.pose().q[0]+__GAME.hero.handle.pose().q[2]*__GAME.hero.handle.pose().q[2])).toFixed(2),stuckT:+__GAME.drive.stuckT.toFixed(2),recoverT:+__GAME.drive.recoverT.toFixed(2),recovered:__GAME.drive.recovered})"
+}

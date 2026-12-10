@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>simplify</title>
+<script type="module">
+// Offline tool (P2b): the traffic V12 Goblin at a third of its triangles. three.js's own SimplifyModifier (MIT, three/examples/jsm/modifiers/SimplifyModifier.js,
+// meshoptimizer's edge-collapse simplifier, which three r187 wraps) run on every body mesh; wheels and calipers are left alone (traffic draws its own wheels). Output is a GLB
+// without meshopt compression, with the part names and pivots (node extras) intact. Run: node tools/simplify_goblin.mjs
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { SimplifyModifier } from 'three/examples/jsm/modifiers/SimplifyModifier.js';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import url from '../../../assets/cars/supercar.glb?url';
+const RATIO = +(new URLSearchParams(location.search).get('ratio') || 0.27);
+await MeshoptDecoder.ready;
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await (await fetch(url)).arrayBuffer(), '');
+const mod = new SimplifyModifier(); const rows = [];
+const meshes = []; gltf.scene.traverse((o) => { if (o.isMesh && !/^(tire|caliper)/.test(o.name)) meshes.push(o); });
+for (const o of meshes) {
+  {
+  const g0 = o.geometry, before = (g0.index ? g0.index.count : g0.getAttribute('position').count) / 3;
+  if (before < 200) continue;
+  let g = g0.clone(); for (const k of Object.keys(g.attributes)) if (k !== 'position') g.deleteAttribute(k);
+  g = mergeVertices(g, 1e-4);
+  const verts = g.getAttribute('position').count, remove = Math.floor(verts * (1 - RATIO));
+  const s = await mod.modify(g, remove); s.computeVertexNormals();
+  o.geometry = s; rows.push({ name: o.name, mat: o.material.name, before, after: (s.index ? s.index.count : s.getAttribute('position').count) / 3 });
+  }
+}
+const glb = await new Promise((res, rej) => new GLTFExporter().parse(gltf.scene, res, rej, { binary: true, onlyVisible: false }));
+let bin = ''; const u8 = new Uint8Array(glb); for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode(...u8.subarray(i, i + 0x8000));
+window.__RESULT = { rows, b64: btoa(bin) }; window.__READY = true;
+</script>

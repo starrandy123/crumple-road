@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><title>smoke</title>
+<canvas id="c" width="64" height="64"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import initJolt from 'jolt-physics';
+import { ParticleSystem, BatchedRenderer, ConstantValue } from 'three.quarks';
+import { EffectComposer, RenderPass, BloomEffect, EffectPass } from 'postprocessing';
+import FastNoiseLite from 'fastnoise-lite';
+import { ZZFX } from 'zzfx';
+const R = {};
+async function t(name, fn) { try { R[name] = { ok: true, detail: String(await fn()) }; } catch (e) { R[name] = { ok: false, detail: String(e && e.stack || e) }; } }
+const canvas = document.getElementById('c');
+let renderer;
+await t('three-render-pixel', () => {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+  renderer.setSize(64, 64, false);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xff0000);
+  const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 10);
+  renderer.render(scene, cam);
+  const gl = renderer.getContext(); const px = new Uint8Array(4);
+  gl.readPixels(32, 32, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  if (px[0] < 200 || px[1] > 50) throw new Error('pixel ' + px.join(','));
+  return 'pixel ' + px.join(',');
+});
+await t('jolt-box-lands', async () => {
+  const J = await initJolt();
+  const settings = new J.JoltSettings();
+  const OL_S = 0, OL_M = 1;
+  const objFilter = new J.ObjectLayerPairFilterTable(2);
+  objFilter.EnableCollision(OL_S, OL_M); objFilter.EnableCollision(OL_M, OL_M);
+  const bp = new J.BroadPhaseLayerInterfaceTable(2, 2);
+  bp.MapObjectToBroadPhaseLayer(OL_S, new J.BroadPhaseLayer(0)); bp.MapObjectToBroadPhaseLayer(OL_M, new J.BroadPhaseLayer(1));
+  settings.mObjectLayerPairFilter = objFilter; settings.mBroadPhaseLayerInterface = bp;
+  settings.mObjectVsBroadPhaseLayerFilter = new J.ObjectVsBroadPhaseLayerFilterTable(bp, 2, objFilter, 2);
+  const ji = new J.JoltInterface(settings); J.destroy(settings);
+  const bi = ji.GetPhysicsSystem().GetBodyInterface();
+  const mk = (hx, hy, hz, x, y, z, motion, layer) => {
+    const shape = new J.BoxShape(new J.Vec3(hx, hy, hz), 0.05, null);
+    const cs = new J.BodyCreationSettings(shape, new J.RVec3(x, y, z), new J.Quat(0, 0, 0, 1), motion, layer);
+    const b = bi.CreateBody(cs); J.destroy(cs); bi.AddBody(b.GetID(), J.EActivation_Activate); return b;
+  };
+  mk(10, 0.5, 10, 0, -0.5, 0, J.EMotionType_Static, OL_S);
+  const box = mk(0.5, 0.5, 0.5, 0, 5, 0, J.EMotionType_Dynamic, OL_M);
+  for (let i = 0; i < 120; i++) ji.Step(1 / 60, 1);
+  const y = box.GetPosition().GetY();
+  if (!(y > 0.4 && y < 0.7)) throw new Error('box y ' + y);
+  return 'y=' + y.toFixed(3);
+});
+await t('quarks-and-composer-construct', () => {
+  const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera();
+  const batch = new BatchedRenderer();
+  const ps = new ParticleSystem({ duration: 1, looping: true, startLife: new ConstantValue(1), startSpeed: new ConstantValue(1), startSize: new ConstantValue(0.1), worldSpace: true, maxParticles: 10, emissionOverTime: new ConstantValue(5), shape: undefined, material: new THREE.MeshBasicMaterial(), renderMode: 0, renderOrder: 0, startColor: undefined });
+  batch.addSystem(ps); scene.add(batch); scene.add(ps.emitter);
+  const comp = new EffectComposer(renderer);
+  comp.addPass(new RenderPass(scene, cam)); comp.addPass(new EffectPass(cam, new BloomEffect()));
+  comp.render(0.016);
+  return 'ok';
+});
+await t('fastnoise', () => { const n = new FastNoiseLite(1337); n.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2); const v = n.GetNoise(1.5, 2.5); if (typeof v !== 'number' || Number.isNaN(v)) throw new Error('bad ' + v); return v.toFixed(4); });
+await t('zzfx-buffer', () => { const b = ZZFX.buildSamples(...[, , 925, 0.04, 0.3, 0.6, 1, 0.3, , 6.27, -184, 0.09, 0.17]); if (!b || !b.length) throw new Error('empty'); return b.length + ' samples'; });
+window.__SMOKE = R;
+</script>

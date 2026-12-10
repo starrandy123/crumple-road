@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>lab</title>
+<canvas id="c" width="64" height="64" style="width:100vw;height:100vh;display:block"></canvas>
+<script type="module">
+import { createLab } from '../../src/car/views/lab.js';
+const lab = await createLab();
+// serialisable wrappers for Playwright: the car objects stay in the page
+window.__LAB = {
+  wreck(kmh) { return lab.wreckDrives(kmh); }, heading(b, s) { return lab.heading(b, s); }, replay(seed) { return lab.replay(seed); },
+  async shot(w, h, spec, cam) { const r = await lab.shot(document.getElementById('c'), w, h, spec, cam); window.__LAST = r; return r.car.report().measuredCrushM; },
+  async twinHit(o) { const r = await lab.twinHit(o); window.__LAST = r; return { ms: r.ms, dented: r.cars.map((c) => c.measuredCrushM()) }; },
+  async trafficHit(o) { const r = await lab.trafficHit(o); window.__LAST = r; return { speeds: r.speeds, hits: r.car.hits.map((h) => ({ dV: h.dVkmh, crushM: h.crashM })), t0: r.car.crashes[0] ? r.car.crashes[0].t0 : null, crushM: r.car.measuredCrushM() }; },
+  async fire(o) { const r = await lab.fire(o); window.__LAST = r; return { report: r.car.report(), torn: lab.torn(r.car), hashes: r.hashes, speeds: r.speeds, t0: r.car.crashes[0] ? r.car.crashes[0].t0 : null, dV: r.car.hits[0] ? r.car.hits[0].dVkmh : null }; },
+  gpuCheck() { return lab.gpuCheck(window.__LAST.car); },
+  locality(contact) { return lab.measureLocality(window.__LAST.car, contact); },
+  shell() { const sh = window.__LAST.car.shell; return { min: sh.min.toArray(), max: sh.max.toArray() }; },
+  async truckHit(o) { const r = await lab.truckHit(o); window.__LAST = r; const c = r.car; return { events: r.eventLog.filter((e) => e.type === 'state'), allTypes: r.eventLog.map((e) => e.type + ':' + (e.name || e.part)), phases: Object.fromEntries([...c.parts].map(([n, p]) => [n, p.phase])), dV: c.hits[0] ? c.hits[0].dVkmh : null, crushM: c.measuredCrushM(), perf: c.perf, hash: c.snapshot(), t0: c.crashes[0] ? c.crashes[0].t0 : null, doorLog: r.doorLog, worstStepMs: Math.max(...r.stepMs), worstPhysMs: Math.max(...r.physMs), worstCarMs: Math.max(...r.stepMs.map((v, i) => v - r.physMs[i])), landMs: r.car.perf.worstStepMs, settled: !c.settling, hitSteps: r.stepMs.length, hoodAngle: +c.parts.get('hood').node.quaternion.angleTo(c.parts.get('hood').homeQuat).toFixed(3) }; },
+  amounts() { const c = window.__LAST.car; const o = {}; for (const p of c.panels) { let n = 0, tot = 0; for (const m of p.meshes) if (m.amount) { for (const a of m.amount) if (a > 0) n++; tot += m.amount.length; } o[p.name] = [n, tot]; } return o; },
+  hoodProfile() { return lab.hoodProfile(window.__LAST.car); },
+  doorProfile() { return lab.doorProfile(window.__LAST.car); },
+  phases() { const c = window.__LAST.car; return Object.fromEntries([...c.parts].map(([n, p]) => [n, p.phase])); },
+  doorAngles() { const c = window.__LAST.car; return Object.fromEntries([...c.parts].filter(([n]) => /^door_/.test(n)).map(([n, p]) => [n, +p.node.quaternion.angleTo(p.homeQuat).toFixed(3)])); },
+  async shotTruck(w, h, spec, cam) { const r = await lab.shotTruck(document.getElementById('c'), w, h, spec, cam); window.__LAST = r; return r.car.report().measuredCrushM; },
+  seams() { return lab.measureSeams(window.__LAST.car); },
+  cavityPixels(which) { return lab.cavityPixels(document.getElementById('c'), which); },
+  tyreIntrusion() { return lab.tyreIntrusion(window.__LAST.car); },
+  exposed() { return lab.measureExposed(window.__LAST.car); },
+  crackInfo() { const c = window.__LAST.car, p = c.parts.get('glass_front'), u = p.crack, B = u.uCrackBasis.value.elements, ctr = u.uCrackCenter.value, pv = p.pivot, hit = c.crashes[0] ? c.crashes[0].centroid : [0, 0, 0];
+    const to2 = (v) => { const x = v[0] - pv.x - ctr.x, y = v[1] - pv.y - ctr.y, z = v[2] - pv.z - ctr.z; return [B[0] * x + B[3] * y + B[6] * z, B[1] * x + B[4] * y + B[7] * z]; };   // chassis point -> the pane's plane, metres
+    const h = to2(hit), o = u.uCrackO.value.slice(0, u.uCrackN.value).map((v) => [v.x, v.y]);
+    return { n: u.uCrackN.value, amount: u.uCrack.value, origins: o, hitInPlane: h, distOriginToHit: o.map((q) => Math.hypot(q[0] - h[0], q[1] - h[1])), distCentreToHit: Math.hypot(h[0], h[1]), phase: p.phase }; },
+  hood() { return lab.measureHood(window.__LAST.car); },
+  debugVertex(panel, x, y, z) { const car = window.__LAST.car; const p = car.parts.get(panel); let best = null; for (const m of p.meshes) { if (m.cavity || !m.isPaint) continue; for (let i = 0; i < m.restC.length; i += 3) { const d = Math.hypot(m.restC[i] + m.disp[i] - x, m.restC[i + 1] + m.disp[i + 1] - y, m.restC[i + 2] + m.disp[i + 2] - z); if (!best || d < best.d) best = { d, rest: [m.restC[i], m.restC[i + 1], m.restC[i + 2]], disp: [m.disp[i], m.disp[i + 1], m.disp[i + 2]], clampable: m.clampable ? m.clampable[i / 3] : null }; } } return best; },
+  stretch(only) { return lab.measureStretch(window.__LAST.car, only); },
+  hoodSheet(caps) { return lab.measureHoodSheet(window.__LAST.car, caps); },
+  cell(caps) { return lab.measureCell(window.__LAST.car, caps); },
+};
+window.__READY = true;
+</script>

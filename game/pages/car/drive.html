@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>drive</title><style>html,body{margin:0;background:#D6E4EA;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// P2's drive page: P3's world and traffic, P2's hero with the Jolt vehicle. Keys: arrows / WASD. ?shot=1 scripts three dents and a bent wheel and stops for the picture.
+import * as THREE from 'three';
+import { createWorld } from '../../src/world/index.js';
+import { createTraffic } from '../../src/traffic/index.js';
+import { createPhysics } from '../../src/car/physics.js';
+import { loadCarFamily } from '../../src/car/models.js';
+import { attachDrive } from '../../src/car/drive.js';
+const Q = new URLSearchParams(location.search), seed = +(Q.get('seed') || 1);
+const W = +(Q.get('w') || innerWidth), H = +(Q.get('h') || innerHeight);
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+const scene = new THREE.Scene();
+const t0 = performance.now();
+const family = await loadCarFamily(), phys = await createPhysics({ seed });
+const world = await createWorld({ scene, renderer, seed, phone: true });
+world.colliders.onAdd((c) => phys.addStaticBox(c)); world.colliders.onRemove((c) => phys.removeBody(c.id));
+const traffic = createTraffic({ scene, phys, family, seed });
+const hero = family.makeHero({ seed }); scene.add(hero.object3d);
+hero.object3d.traverse((o) => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) { o.material.envMap = world.envMap; } });
+world.setShadowTarget(hero.object3d);
+const t1 = performance.now();
+for (let i = 0; i < 4; i++) world.update(new THREE.Vector3(1.8, 0, -100 - i * 200), { all: true });
+hero.attach(phys, { position: [1.8, 0.75, -100], speedKmh: 0, seed });
+const drive = attachDrive(hero, phys);
+for (let i = 0; i < 45; i++) { drive.update(); phys.step(); hero.update(); drive.syncWheels(); }
+hero.handle.setVelocity([0, 0, -110 / 3.6]); for (let i = 0; i < 4; i++) hero.drive.constraint.GetWheel(i).SetAngularVelocity(-(110 / 3.6) / hero.model.spec.radius);
+traffic.reset(seed, -100);
+const keys = {};
+addEventListener('keydown', (e) => (keys[e.key.toLowerCase()] = true)); addEventListener('keyup', (e) => (keys[e.key.toLowerCase()] = false));
+const cam = new THREE.PerspectiveCamera(62, W / H, 0.1, 1600);
+const pos = new THREE.Vector3();
+function step() {
+  const p = hero.handle.pose().p; pos.set(p[0], p[1], p[2]);
+  traffic.update(1 / 60, pos.z);
+  drive.steer = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0); drive.gas = !!(keys.arrowup || keys.w); drive.brake = !!(keys.arrowdown || keys.s);
+  drive.update(); phys.step(); hero.update(); drive.syncWheels();
+  world.update(pos);
+}
+function chase() { cam.position.set(pos.x, 2.7, pos.z + 7.5); cam.lookAt(pos.x, 1.2, pos.z - 30); cam.updateMatrixWorld(); }
+function hit(local, nOutLocal, dV) {   // a scripted hit in the car's own frame (the shot's three dents)
+  const { p, q } = hero.handle.pose(); const Q4 = new THREE.Quaternion(q[0], q[1], q[2], q[3]);
+  const w = new THREE.Vector3(...local).applyQuaternion(Q4).add(new THREE.Vector3(...p)).toArray();
+  const n = new THREE.Vector3(...nOutLocal).applyQuaternion(Q4).toArray();
+  hero._hit({ bodyA: hero.handle, bodyB: { kind: 'saloon' }, point: w, points: [w], normal: n, dVkmh: dV, dVkmhB: 0, impulse: dV * 400 });
+}
+window.__DRIVE = { hero, drive, traffic, phys, world, renderer, scene, cam, step, chase, hit, loadMs: Math.round(t1 - t0) };
+window.__READY = true;
+if (!Q.has('manual')) (function loop() { step(); chase(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
+</script>

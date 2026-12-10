@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hero_v2 (H1)</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// H1's dev page: the v2 hero (assets/cars/hero_v2.glb) loaded THROUGH game/src/car/models.js, unchanged, on the game's stage (sky, sun, haze).
+// models.js knows three files; its loader fetches `sedan.glb` for the saloon, so the page hands it hero_v2.glb under that URL and the measured hubs
+// under the saloon's SPECS (the wiring into the game is B1's, after the crumple lands). ?old=1 loads the shipped Thunderbolt instead (the comparison).
+import * as THREE from 'three';
+import { loadCarFamily } from '../../src/car/models.js';
+import { makeStage } from '../../src/car/views/stage.js';
+import heroUrl from '../../../assets/cars/hero_v2.glb?url';
+import metaUrl from '../../../assets/cars/hero_v2.meta.json?url';
+const q = new URLSearchParams(location.search), OLD = q.has('old');
+const meta = await (await fetch(metaUrl)).json();
+const fam = await loadCarFamily();
+const car = fam.makeHero({ seed: 1, model: OLD ? 'saloon' : 'hero_v2' });   // W1: the game loads hero_v2 itself; ?old=1 is the Thunderbolt
+const canvas = document.getElementById('c');
+const st = makeStage({ canvas, width: 1920, height: 1080, pixelRatio: 1 });
+const road = new THREE.Mesh(new THREE.PlaneGeometry(8, 200), new THREE.MeshLambertMaterial({ color: 0x3d3f42 })); road.rotation.x = -Math.PI / 2; road.position.y = 0.005; road.receiveShadow = true; st.scene.add(road);
+const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 200), new THREE.MeshLambertMaterial({ color: 0xe6e3da })); stripe.rotation.x = -Math.PI / 2; stripe.position.set(-2.2, 0.01, 0); st.scene.add(stripe);
+const R = OLD ? car.model?.spec?.radius ?? 0.312 : meta.radius;
+car.object3d.position.set(0, R, 0); st.scene.add(car.object3d); st.applyEnv(car.object3d); car.object3d.updateMatrixWorld(true);
+const parts = {}; for (const [n, p] of car.parts) parts[n] = { pivot: p.pivot.toArray().map((v) => +v.toFixed(3)), tris: 0, meshes: p.node.children.filter((c) => c.isMesh).length };
+const wheels = car.wheels.map((w) => ({ tag: w.tag, hub: w.hub.toArray().map((v) => +v.toFixed(3)) }));
+let drawCalls = 0, tris = 0, texBytes = 0;
+const byPart = {};
+car.object3d.traverse((o) => { if (o.isMesh) { const g = o.geometry, t = (g.index ? g.index.count : g.getAttribute('position').count) / 3; tris += t; const n = o.name.split(':')[0].replace(/^(tire|caliper)_.*/, '$1_' + (o.name.match(/_(FL|FR|RL|RR)$/) || ['', ''])[1]); byPart[o.name] = Math.round(t); } });
+window.__HERO = {
+  meta, parts, wheels, byPart, trianglesLoaded: Math.round(tris), car,
+  shot(pos, look, fov = 40, open = null) {
+    const c = st.camera; c.fov = fov; c.position.set(...pos); c.lookAt(...look); c.updateProjectionMatrix();
+    st.sun.target.position.set(0, 0, 0);
+    st.renderer.info.reset(); st.renderer.render(st.scene, c); return { calls: st.renderer.info.render.calls, tris: st.renderer.info.render.triangles };
+  },
+  openDoor(name, ang) { const p = car.parts.get(name); const s = Math.sign(p.pivot.x) || 1; p.node.rotation.set(0, -s * ang, 0); car.object3d.updateMatrixWorld(true); },
+  openHood(ang) { const p = car.parts.get('hood'); p.node.rotation.set(-ang, 0, 0); car.object3d.updateMatrixWorld(true); },
+  openTrunk(ang) { const p = car.parts.get('trunk'); p.node.rotation.set(ang, 0, 0); car.object3d.updateMatrixWorld(true); },
+  bounds() { const b = new THREE.Box3().setFromObject(car.object3d); return { min: b.min.toArray(), max: b.max.toArray() }; },
+};
+window.__READY = true;
+</script>
